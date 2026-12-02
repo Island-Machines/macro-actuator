@@ -1,6 +1,6 @@
 ---
 title: "36:1 Cycloidal macro sized actuator"
-github: "https://github.com/Island-Machines/Macro-Actuator.git"
+github: "https://github.com/Isla-Technologies/Macro-Actuator.git"
 description: "A high-torque, open-source robotic actuator featuring a 36:1 cycloidal reduction drive paired with low-side inline current-sensing FOC control, using Eaglepower 8308 90KV BLDC and base motor"
 created_at: "2026-11-01"
 total_time: "46h 30m"
@@ -98,7 +98,7 @@ total_time: "46h 30m"
 <!-- fabricate:entry 2224 -->
 
 * Cloned and modified [ODrive3.6 Web GUI](https://github.com/MoonLighTingPY/odrive3.6_web_gui/releases/tag/titanium_2.0.0) by refering to the source code, allowing the tuning to be carried out easier
-* For your information, the GUI featured in the video attached is a quick-test software, the official GUI software is shared via GitHub at [foc-actuator-bench](https://github.com/Island-Machines/foc-actuator-bench)
+* For your information, the GUI featured in the video attached is a quick-test software, the official GUI software is shared via GitHub at [foc-actuator-bench](https://github.com/Isla-Technologies/foc-actuator-bench)
 * Secured every component with bolts
 * Added threaded inserts to the mounting holes
 

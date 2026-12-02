@@ -3,4 +3,4 @@ A high-torque, open-source robotic actuator featuring a 36:1 cycloidal reduction
 
 ![Exploded view of the Macro-Actuator](macroexploded.jpeg)
 
-Download the STEP file at [Macro Actuator 1-36.step](https://github.com/Island-Machines/macro-actuator/blob/main/Macro%20Actuator%201-36.step)
+Download the STEP file at [Macro Actuator 1-36.step](https://github.com/Isla-Technologies/macro-actuator/blob/main/Macro%20Actuator%201-36.step)
