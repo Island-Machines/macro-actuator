@@ -182,7 +182,124 @@
     "motor_side_equiv_inertia_kgm2": {
       "value": 0.0001578,
       "tag": "CALC"
-    }
+    },
+    "friction_levels": [
+      {
+        "speed": 0.3,
+        "torque_forward": 0.8168190351201923,
+        "torque_backward": -0.8492991628811524,
+        "samples_forward": 832,
+        "samples_backward": 833,
+        "noise_forward": 0.014319362075047396,
+        "noise_backward": 0.014554660687893163,
+        "friction": 0.8330590990006723,
+        "bias": -0.01624006388048005
+      },
+      {
+        "speed": 0.5,
+        "torque_forward": 0.8792086600819671,
+        "torque_backward": -0.896259447037037,
+        "samples_forward": 488,
+        "samples_backward": 486,
+        "noise_forward": 0.018036909719871194,
+        "noise_backward": 0.023818258891890088,
+        "friction": 0.887734053559502,
+        "bias": -0.008525393477534948
+      },
+      {
+        "speed": 0.85,
+        "torque_forward": 0.9639837247833621,
+        "torque_backward": -0.9733838533102251,
+        "samples_forward": 577,
+        "samples_backward": 577,
+        "noise_forward": 0.025677150842845477,
+        "noise_backward": 0.023968397463271247,
+        "friction": 0.9686837890467936,
+        "bias": -0.004700064263431503
+      },
+      {
+        "speed": 1.4,
+        "torque_forward": 1.0495028728783382,
+        "torque_backward": -1.1298908754761905,
+        "samples_forward": 337,
+        "samples_backward": 336,
+        "noise_forward": 0.04159985550545046,
+        "noise_backward": 0.04047903803117985,
+        "friction": 1.0896968741772644,
+        "bias": -0.04019400129892614
+      },
+      {
+        "speed": 2.2,
+        "torque_forward": 1.3791075744162438,
+        "torque_backward": -1.299719829847716,
+        "samples_forward": 197,
+        "samples_backward": 197,
+        "noise_forward": 0.074510856317868,
+        "noise_backward": 0.06306933812974762,
+        "friction": 1.3394137021319799,
+        "bias": 0.03969387228426391
+      },
+      {
+        "speed": 3.2,
+        "torque_forward": 1.4880551646551723,
+        "torque_backward": -1.5333920112068964,
+        "samples_forward": 116,
+        "samples_backward": 116,
+        "noise_forward": 0.1418304377985322,
+        "noise_backward": 0.13386108358898577,
+        "friction": 1.5107235879310343,
+        "bias": -0.02266842327586205
+      },
+      {
+        "speed": 4.5,
+        "torque_forward": 2.087921057,
+        "torque_backward": -1.7964012062295083,
+        "samples_forward": 60,
+        "samples_backward": 61,
+        "noise_forward": 0.43087854813178117,
+        "noise_backward": 0.3945333867096669,
+        "friction": 1.9421611316147542,
+        "bias": 0.14575992538524585
+      },
+      {
+        "speed": 6.0,
+        "torque_forward": 1.6923715290909092,
+        "torque_backward": -1.825773573043478,
+        "samples_forward": 22,
+        "samples_backward": 23,
+        "noise_forward": 0.9988128569719245,
+        "noise_backward": 1.1068781641924386,
+        "friction": 1.7590725510671936,
+        "bias": -0.06670102197628447
+      }
+    ],
+    "friction_r_squared": 0.8042,
+    "inertia_swings": [
+      {
+        "frequency": 1.0776889532866838,
+        "speed_amplitude": 2.614401680766238,
+        "torque_amplitude": 3.983098370203222,
+        "apparent_inertia": 0.20821532987253943,
+        "damping": 0.5773407074532834,
+        "samples": 1308
+      },
+      {
+        "frequency": 1.6165334299300258,
+        "speed_amplitude": 2.1115825565759154,
+        "torque_amplitude": 4.61618593000428,
+        "apparent_inertia": 0.20560002022050491,
+        "damping": 0.6467262139903344,
+        "samples": 872
+      },
+      {
+        "frequency": 2.4248001448950385,
+        "speed_amplitude": 2.2190656803595035,
+        "torque_amplitude": 7.059205755091833,
+        "apparent_inertia": 0.20529811457955868,
+        "damping": 0.5801489636391807,
+        "samples": 581
+      }
+    ]
   },
   "step_response_bare_flange": {
     "load": "bare_output_flange",

@@ -94,6 +94,7 @@ Ready-to-use actuator parameters for `22.2 V` (6S) operation are exported in [pe
 
 | Path | Contents |
 |---|---|
+| [performance/plot_results.py](performance/plot_results.py) | Reproducible `matplotlib` script to regenerate the performance plots from raw CSV/JSON |
 | [performance/simulation-model.json](performance/simulation-model.json) | Simulation-ready model (`22.2 V`, `24.0 V`, `48.0 V` envelopes) |
 | [performance/bench-summary.json](performance/bench-summary.json) | Complete structured summary of all tests with source tags |
 | [performance/raw/stall_22A.csv](performance/raw/stall_22A.csv) | `0 → 22 A → 0` stall load/unload loop with optical twist separation |
