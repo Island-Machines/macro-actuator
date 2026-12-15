@@ -1,0 +1,491 @@
+{
+  "format": "odrive-actuator-bench/simulation-model",
+  "version": 1,
+  "actuator": "Macro Actuator (36:1 Cycloidal)",
+  "created": "2026-12-15T13:33:29",
+  "conditions": {
+    "battery_voltage_V": 22.2,
+    "bench_test_voltage_V": 47.95,
+    "peak_current_A": 22.0,
+    "motor_temp_limit_C": 80.0,
+    "driver_phase_voltage_per_bus_volt": 0.46188,
+    "driver_phase_voltage_limit_V": null,
+    "controller": "MKS XDrive Mini (ODrive v3.6-56V)"
+  },
+  "actuator_type": {
+    "gear_ratio": 36.0184,
+    "torque_constant": 2.98,
+    "peak_torque": 65.56,
+    "no_load_speed": 5.4741,
+    "corner_speed": 3.7906,
+    "armature": 0.20449,
+    "frictionloss": 0.7603,
+    "damping": 0.2461,
+    "stiffness": 1373.1,
+    "measured": [
+      "gear_ratio",
+      "torque_constant",
+      "peak_torque",
+      "no_load_speed",
+      "corner_speed",
+      "armature",
+      "frictionloss",
+      "damping",
+      "stiffness"
+    ],
+    "note": "Bench-tested on MKS XDrive Mini (ODrive v3.6-56V) at 48.0 V with optical validation. Speeds in actuator_type are scaled to 22.2 V (6S Luma-1 battery); 48.0 V and 24.0 V curves are under extra. torque_constant = 2.98 N*m/A is from the 2026-11-08 lever-arm force-gauge calibration in JOURNAL.md."
+  },
+  "not_measured": [
+    "continuous_current_motor_winding_thermistor",
+    "bidirectional_clamped_backlash"
+  ],
+  "values": [
+    {
+      "key": "gear_ratio",
+      "label": "Gear ratio",
+      "value": 36.0184,
+      "unit": ": 1",
+      "source": "measured",
+      "note": "Optical 3-revolution check (108 motor turns, nominal 36:1)"
+    },
+    {
+      "key": "torque_constant",
+      "label": "Output torque constant",
+      "value": 2.98,
+      "unit": "N\u00b7m/A",
+      "source": "measured",
+      "note": "Lever-arm force-gauge calibration (JOURNAL.md, 2026-11-08)"
+    },
+    {
+      "key": "peak_torque",
+      "label": "Rated stall torque (22 A)",
+      "value": 65.56,
+      "unit": "N\u00b7m",
+      "source": "calculated",
+      "note": "2.98 N\u00b7m/A x 22.0 A; 21.98 A stall verified electrically at 79.3 W"
+    },
+    {
+      "key": "no_load_speed",
+      "label": "No-load speed (22.2 V 6S)",
+      "value": 5.4741,
+      "unit": "rad/s",
+      "source": "calculated",
+      "note": "Scaled from 11.68 rad/s measured at 47.95 V"
+    },
+    {
+      "key": "corner_speed",
+      "label": "Corner speed (22.2 V 6S, 22 A)",
+      "value": 3.7906,
+      "unit": "rad/s",
+      "source": "calculated",
+      "note": "Full 22 A torque available up to corner speed"
+    },
+    {
+      "key": "armature",
+      "label": "Reflected inertia (armature)",
+      "value": 0.20449,
+      "unit": "kg\u00b7m\u00b2",
+      "source": "measured",
+      "note": "3-frequency swing (1.08/1.62/2.43 Hz), 0.15% spread"
+    },
+    {
+      "key": "frictionloss",
+      "label": "Coulomb friction",
+      "value": 0.7603,
+      "unit": "N\u00b7m",
+      "source": "measured",
+      "note": "+/- 0.0117 N\u00b7m"
+    },
+    {
+      "key": "damping",
+      "label": "Viscous damping",
+      "value": 0.2461,
+      "unit": "N\u00b7m\u00b7s/rad",
+      "source": "measured",
+      "note": "+/- 0.0161 N\u00b7m\u00b7s/rad"
+    },
+    {
+      "key": "stiffness",
+      "label": "Pure gearbox torsional stiffness",
+      "value": 1373.1,
+      "unit": "N\u00b7m/rad",
+      "source": "measured",
+      "note": "Optical arm/rig flex removed: 990 N\u00b7m/rad (18-42 N\u00b7m), 1841 N\u00b7m/rad (42-65.5 N\u00b7m)"
+    },
+    {
+      "key": "lost_motion_unloaded",
+      "label": "Unloaded bidirectional lost motion",
+      "value": 0.00691,
+      "unit": "rad",
+      "source": "measured",
+      "note": "0.396 deg at 90 deg vertical"
+    }
+  ],
+  "extra": {
+    "motor": {
+      "flux_Vs_per_rad": 0.052031474991239716,
+      "phase_resistance_ohm": 0.11661,
+      "phase_inductance_H": 5.7e-05,
+      "pole_pairs": 20,
+      "kt_backemf_Nm_per_A": 0.07804721248685957,
+      "kv_backemf_rpm_per_V": 105.96150376789407
+    },
+    "motor_bemf_low_mid_speed": {
+      "flux_Vs_per_rad_mean": 0.054075871485028085,
+      "flux_Vs_per_rad_std": 0.0006414391669571804,
+      "kt_motor_Nm_per_A": 0.08111380722754213,
+      "kv_rpm_per_V": 101.9555151295121,
+      "phase_resistance_ohm": 0.11661,
+      "phase_inductance_H": 5.7e-05,
+      "pole_pairs": 20
+    },
+    "torque_speed_curves_22A": {
+      "22.2V_6S": [
+        {
+          "speed_rad_s": 0.0,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 0.2281,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 0.4562,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 0.6843,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 0.9124,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 1.1404,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 1.3685,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 1.5966,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 1.8247,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 2.0528,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 2.2809,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 2.509,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 2.7371,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 2.9651,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 3.1932,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 3.4213,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 3.6494,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 3.8775,
+          "torque_Nm": 62.2673
+        },
+        {
+          "speed_rad_s": 4.1056,
+          "torque_Nm": 53.7398
+        },
+        {
+          "speed_rad_s": 4.3337,
+          "torque_Nm": 45.3129
+        },
+        {
+          "speed_rad_s": 4.5618,
+          "torque_Nm": 36.8914
+        },
+        {
+          "speed_rad_s": 4.7898,
+          "torque_Nm": 28.3574
+        },
+        {
+          "speed_rad_s": 5.0179,
+          "torque_Nm": 19.5516
+        },
+        {
+          "speed_rad_s": 5.246,
+          "torque_Nm": 10.2358
+        },
+        {
+          "speed_rad_s": 5.4741,
+          "torque_Nm": 0.0
+        }
+      ],
+      "24.0V": [
+        {
+          "speed_rad_s": 0.0,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 0.2466,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 0.4932,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 0.7397,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 0.9863,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 1.2329,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 1.4795,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 1.7261,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 1.9727,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 2.2192,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 2.4658,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 2.7124,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 2.959,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 3.2056,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 3.4521,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 3.6987,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 3.9453,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 4.1919,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 4.4385,
+          "torque_Nm": 56.6464
+        },
+        {
+          "speed_rad_s": 4.6851,
+          "torque_Nm": 47.8219
+        },
+        {
+          "speed_rad_s": 4.9316,
+          "torque_Nm": 39.0054
+        },
+        {
+          "speed_rad_s": 5.1782,
+          "torque_Nm": 30.0622
+        },
+        {
+          "speed_rad_s": 5.4248,
+          "torque_Nm": 20.8076
+        },
+        {
+          "speed_rad_s": 5.6714,
+          "torque_Nm": 10.9579
+        },
+        {
+          "speed_rad_s": 5.918,
+          "torque_Nm": 0.0
+        }
+      ],
+      "48.0V_bench": [
+        {
+          "speed_rad_s": 0.0,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 0.4926,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 0.9852,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 1.4778,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 1.9704,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 2.463,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 2.9556,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 3.4482,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 3.9408,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 4.4334,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 4.926,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 5.4186,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 5.9112,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 6.4038,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 6.8964,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 7.389,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 7.8816,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 8.3742,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 8.8668,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 9.3594,
+          "torque_Nm": 65.56
+        },
+        {
+          "speed_rad_s": 9.852,
+          "torque_Nm": 57.7331
+        },
+        {
+          "speed_rad_s": 10.3446,
+          "torque_Nm": 45.714
+        },
+        {
+          "speed_rad_s": 10.8372,
+          "torque_Nm": 32.9925
+        },
+        {
+          "speed_rad_s": 11.3298,
+          "torque_Nm": 18.6648
+        },
+        {
+          "speed_rad_s": 11.8224,
+          "torque_Nm": 0.0
+        }
+      ]
+    },
+    "voltage_operating_points": {
+      "22.2V_6S": {
+        "vbus_V": 22.2,
+        "zero_torque_speed_rad_s": 5.4741,
+        "zero_torque_speed_rpm": 52.27,
+        "corner_speed_22A_rad_s": 3.7906,
+        "corner_speed_22A_rpm": 36.2,
+        "corner_speed_30A_rad_s": 3.1892
+      },
+      "24.0V": {
+        "vbus_V": 24.0,
+        "zero_torque_speed_rad_s": 5.918,
+        "zero_torque_speed_rpm": 56.51,
+        "corner_speed_22A_rad_s": 4.1926,
+        "corner_speed_22A_rpm": 40.04,
+        "corner_speed_30A_rad_s": 3.5663
+      },
+      "48.0V_bench": {
+        "vbus_V": 47.95,
+        "zero_torque_speed_rad_s": 11.8224,
+        "zero_torque_speed_rpm": 112.9,
+        "corner_speed_22A_rad_s": 9.525,
+        "corner_speed_22A_rpm": 90.96,
+        "corner_speed_30A_rad_s": 8.538
+      }
+    },
+    "thermal_driver_fet": {
+      "sensor": "driver_fet",
+      "test_current_A": 15.0,
+      "duration_s": 147.8,
+      "start_temp_C": 42.64,
+      "end_temp_C": 56.41,
+      "measured_rise_C": 13.77,
+      "time_constant_s": 98.6,
+      "extrapolated": false,
+      "mean_power_W": 41.62,
+      "driver_continuous_current_80C_from_25C_A": 30.0,
+      "estimated_copper_winding_rise_C": 27.9,
+      "copper_winding_note": "Calculated from +12% bus power/I^2 resistance increase over 140 s using alpha_Cu = 0.00393/C (no motor thermistor wired)."
+    }
+  }
+}

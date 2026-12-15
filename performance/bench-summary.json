@@ -1,0 +1,470 @@
+{
+  "actuator": "Macro Actuator 36:1 Cycloidal",
+  "test_date": "2026-12-15",
+  "hardware": {
+    "motor": "Eaglepower 8308 90KV BLDC (20 pole pairs)",
+    "controller": "MKS XDrive Mini (ODrive v3.6-56V, serial 386C34603235)",
+    "encoder": "AS5047P 14-bit SPI absolute magnetic encoder (16384 CPR)",
+    "cycloidal_discs": "CNC Aluminium 7075 (2x, 4.6 mm thick) + 5 mm steel ring pins + Mobilux EP0 grease",
+    "mass_kg": {
+      "value": 1.11,
+      "tag": "MEAS",
+      "source": "JOURNAL.md"
+    },
+    "dimensions_mm": {
+      "value": "124 x 124 x 81.4",
+      "tag": "MEAS",
+      "source": "JOURNAL.md"
+    },
+    "bom_cost_usd": {
+      "value": 212.3,
+      "tag": "CALC",
+      "source": "BOM.csv"
+    },
+    "bench_vbus_V": {
+      "value": 47.95,
+      "tag": "MEAS"
+    },
+    "phase_resistance_ohm": {
+      "value": 0.11661,
+      "tag": "MEAS"
+    },
+    "phase_inductance_uH": {
+      "value": 57.0,
+      "tag": "MEAS"
+    },
+    "encoder_offset_note": "Saved offset 12800 showed ~76 deg electrical phase lag; bench measurements were taken at RAM-aligned offset 12628 (<0.5 deg electrical error, Vd ~ 0 V)."
+  },
+  "gear_ratio_and_accuracy": {
+    "nominal_ratio": {
+      "value": 36.0,
+      "tag": "DS"
+    },
+    "measured_optical_ratio_3rev": {
+      "value": 36.0184,
+      "tag": "MEAS"
+    },
+    "unidirectional_repeatability_45deg_1sigma_deg": {
+      "value": 0.009,
+      "tag": "MEAS"
+    },
+    "unidirectional_repeatability_90deg_1sigma_deg": {
+      "value": 0.0121,
+      "tag": "MEAS"
+    },
+    "unloaded_lost_motion_90deg_deg": {
+      "value": 0.396,
+      "tag": "MEAS"
+    },
+    "preloaded_lost_motion_45deg_deg": {
+      "value": 0.09,
+      "tag": "MEAS"
+    }
+  },
+  "torque_and_stiffness": {
+    "output_torque_constant_Nm_per_A": {
+      "value": 2.98,
+      "tag": "MEAS",
+      "source": "JOURNAL.md force-gauge calibration"
+    },
+    "verified_stall_current_A": {
+      "value": 21.98,
+      "tag": "MEAS"
+    },
+    "rated_stall_torque_22A_Nm": {
+      "value": 65.5,
+      "tag": "CALC"
+    },
+    "stall_electrical_power_22A_W": {
+      "value": 79.3,
+      "tag": "MEAS"
+    },
+    "torque_density_Nm_per_kg": {
+      "value": 59.0,
+      "tag": "CALC"
+    },
+    "motor_constant_output_Nm_per_sqrtW": {
+      "value": 7.36,
+      "tag": "CALC"
+    },
+    "gearbox_stiffness_mid_load_Nm_per_rad": {
+      "value": 990.3,
+      "tag": "MEAS",
+      "range": "18-42 Nm"
+    },
+    "gearbox_stiffness_high_load_Nm_per_rad": {
+      "value": 1841.2,
+      "tag": "MEAS",
+      "range": "42-65.5 Nm"
+    },
+    "gearbox_stiffness_overall_Nm_per_rad": {
+      "value": 1373.1,
+      "tag": "MEAS",
+      "range": "18-65.5 Nm"
+    },
+    "total_rig_arm_gearbox_stiffness_Nm_per_rad": {
+      "value": 949.0,
+      "tag": "MEAS"
+    }
+  },
+  "speed_and_back_emf": {
+    "measured_no_load_speed_48V_fwd_rad_s": {
+      "value": 11.847,
+      "tag": "MEAS"
+    },
+    "measured_no_load_speed_48V_rev_rad_s": {
+      "value": 11.511,
+      "tag": "MEAS"
+    },
+    "measured_no_load_speed_48V_mean_rad_s": {
+      "value": 11.679,
+      "tag": "MEAS"
+    },
+    "measured_no_load_speed_48V_mean_rpm": {
+      "value": 111.53,
+      "tag": "MEAS"
+    },
+    "measured_no_load_current_48V_A": {
+      "value": 2.11,
+      "tag": "MEAS"
+    },
+    "voltage_scaled_envelopes": {
+      "22.2V_6S": {
+        "vbus_V": 22.2,
+        "zero_torque_speed_rad_s": 5.4741,
+        "zero_torque_speed_rpm": 52.27,
+        "corner_speed_22A_rad_s": 3.7906,
+        "corner_speed_22A_rpm": 36.2,
+        "corner_speed_30A_rad_s": 3.1892
+      },
+      "24.0V": {
+        "vbus_V": 24.0,
+        "zero_torque_speed_rad_s": 5.918,
+        "zero_torque_speed_rpm": 56.51,
+        "corner_speed_22A_rad_s": 4.1926,
+        "corner_speed_22A_rpm": 40.04,
+        "corner_speed_30A_rad_s": 3.5663
+      },
+      "48.0V_bench": {
+        "vbus_V": 47.95,
+        "zero_torque_speed_rad_s": 11.8224,
+        "zero_torque_speed_rpm": 112.9,
+        "corner_speed_22A_rad_s": 9.525,
+        "corner_speed_22A_rpm": 90.96,
+        "corner_speed_30A_rad_s": 8.538
+      }
+    }
+  },
+  "friction_and_inertia": {
+    "coulomb_friction_Nm": {
+      "value": 0.7603,
+      "error": 0.0117,
+      "tag": "MEAS"
+    },
+    "viscous_damping_Nms_per_rad": {
+      "value": 0.2461,
+      "error": 0.0161,
+      "tag": "MEAS"
+    },
+    "torque_ripple_rms_0p85_rad_s_Nm": {
+      "value": 0.616,
+      "tag": "MEAS"
+    },
+    "torque_ripple_pp_2_98_0p85_rad_s_Nm": {
+      "value": 2.404,
+      "tag": "MEAS"
+    },
+    "reflected_inertia_armature_kgm2": {
+      "value": 0.20449,
+      "spread_pct": 0.15,
+      "tag": "MEAS"
+    },
+    "motor_side_equiv_inertia_kgm2": {
+      "value": 0.0001578,
+      "tag": "CALC"
+    }
+  },
+  "step_response_bare_flange": {
+    "load": "bare_output_flange",
+    "gains": {
+      "pos_gain": 12.0,
+      "vel_gain": 0.166667,
+      "vel_integrator_gain": 0.333333
+    },
+    "vel_limit_turns_s": 60.0,
+    "current_lim_A": 22.0,
+    "steps": [
+      {
+        "rise_time_10_90_ms": 173.74,
+        "settling_time_2pct_ms": 393.58,
+        "overshoot_pct": 0.02,
+        "steady_state_error_deg": 0.0005,
+        "name": "bare_10deg_fwd",
+        "start_deg": 0.0,
+        "target_deg": 10.0,
+        "step_deg": 10.0,
+        "peak_speed_rad_s": 1.886,
+        "peak_iq_A": 18.051,
+        "sample_rate_hz": 343.0,
+        "state_end": 8,
+        "errors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "rise_time_10_90_ms": 176.36,
+        "settling_time_2pct_ms": 383.15,
+        "overshoot_pct": 0.0,
+        "steady_state_error_deg": 0.0474,
+        "name": "bare_10deg_rev",
+        "start_deg": 10.0,
+        "target_deg": 0.0,
+        "step_deg": -10.0,
+        "peak_speed_rad_s": 1.851,
+        "peak_iq_A": 18.091,
+        "sample_rate_hz": 342.0,
+        "state_end": 8,
+        "errors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "rise_time_10_90_ms": 174.82,
+        "settling_time_2pct_ms": 367.94,
+        "overshoot_pct": 0.0,
+        "steady_state_error_deg": -0.0058,
+        "name": "bare_30deg_fwd",
+        "start_deg": 0.0,
+        "target_deg": 30.0,
+        "step_deg": 30.0,
+        "peak_speed_rad_s": 5.388,
+        "peak_iq_A": 19.525,
+        "sample_rate_hz": 344.2,
+        "state_end": 8,
+        "errors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "rise_time_10_90_ms": 179.12,
+        "settling_time_2pct_ms": 363.73,
+        "overshoot_pct": 0.0,
+        "steady_state_error_deg": 0.0573,
+        "name": "bare_30deg_rev",
+        "start_deg": 30.0,
+        "target_deg": 0.0,
+        "step_deg": -30.0,
+        "peak_speed_rad_s": 5.413,
+        "peak_iq_A": 18.71,
+        "sample_rate_hz": 340.8,
+        "state_end": 8,
+        "errors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "rise_time_10_90_ms": 189.76,
+        "settling_time_2pct_ms": 371.22,
+        "overshoot_pct": 0.0,
+        "steady_state_error_deg": -0.0082,
+        "name": "bare_90deg_fwd",
+        "start_deg": 0.0,
+        "target_deg": 90.0,
+        "step_deg": 90.0,
+        "peak_speed_rad_s": 10.721,
+        "peak_iq_A": 21.137,
+        "sample_rate_hz": 340.7,
+        "state_end": 8,
+        "errors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "rise_time_10_90_ms": 187.77,
+        "settling_time_2pct_ms": 369.75,
+        "overshoot_pct": 0.0,
+        "steady_state_error_deg": 0.0592,
+        "name": "bare_90deg_rev",
+        "start_deg": 90.0,
+        "target_deg": 0.0,
+        "step_deg": -90.0,
+        "peak_speed_rad_s": 10.59,
+        "peak_iq_A": 20.831,
+        "sample_rate_hz": 338.6,
+        "state_end": 8,
+        "errors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "step_response_200mm_arm": {
+    "gains": {
+      "pos_gain": 12.0,
+      "vel_gain": 0.166667,
+      "vel_integrator_gain": 0.333333
+    },
+    "vel_limit_turns_s": 30.0,
+    "current_lim_A": 15.0,
+    "steps": [
+      {
+        "rise_time_10_90_ms": 175.87,
+        "settling_time_2pct_ms": 370.97,
+        "overshoot_pct": 0.0,
+        "steady_state_error_deg": -0.0144,
+        "name": "step_10deg_up",
+        "start_deg": 40.0,
+        "target_deg": 50.0,
+        "step_deg": 10.0,
+        "sample_rate_hz": 250.7,
+        "peak_speed_rad_s": 1.82,
+        "peak_iq_A": 12.435,
+        "vbus_end_V": 48.02,
+        "state_end": 8,
+        "errors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "rise_time_10_90_ms": 181.09,
+        "settling_time_2pct_ms": 454.49,
+        "overshoot_pct": 0.0,
+        "steady_state_error_deg": 0.0057,
+        "name": "step_10deg_dn",
+        "start_deg": 50.0,
+        "target_deg": 40.0,
+        "step_deg": -10.0,
+        "sample_rate_hz": 250.7,
+        "peak_speed_rad_s": 1.774,
+        "peak_iq_A": 12.169,
+        "vbus_end_V": 48.0,
+        "state_end": 8,
+        "errors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "rise_time_10_90_ms": 181.24,
+        "settling_time_2pct_ms": 366.78,
+        "overshoot_pct": 0.0,
+        "steady_state_error_deg": -0.0302,
+        "name": "step_30deg_up",
+        "start_deg": 35.0,
+        "target_deg": 65.0,
+        "step_deg": 30.0,
+        "sample_rate_hz": 250.0,
+        "peak_speed_rad_s": 5.144,
+        "peak_iq_A": 13.127,
+        "vbus_end_V": 48.0,
+        "state_end": 8,
+        "errors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "rise_time_10_90_ms": 182.26,
+        "settling_time_2pct_ms": 362.85,
+        "overshoot_pct": 0.0,
+        "steady_state_error_deg": 0.0198,
+        "name": "step_30deg_dn",
+        "start_deg": 65.0,
+        "target_deg": 35.0,
+        "step_deg": -30.0,
+        "sample_rate_hz": 250.6,
+        "peak_speed_rad_s": 5.061,
+        "peak_iq_A": 13.072,
+        "vbus_end_V": 47.99,
+        "state_end": 8,
+        "errors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "rise_time_10_90_ms": 269.55,
+        "settling_time_2pct_ms": 448.05,
+        "overshoot_pct": 0.0,
+        "steady_state_error_deg": -0.0213,
+        "name": "step_90deg_up",
+        "start_deg": 20.0,
+        "target_deg": 110.0,
+        "step_deg": 90.0,
+        "sample_rate_hz": 250.5,
+        "peak_speed_rad_s": 5.273,
+        "peak_iq_A": 13.031,
+        "vbus_end_V": 47.99,
+        "state_end": 8,
+        "errors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "rise_time_10_90_ms": 265.08,
+        "settling_time_2pct_ms": 447.49,
+        "overshoot_pct": 0.0,
+        "steady_state_error_deg": 0.0092,
+        "name": "step_90deg_dn",
+        "start_deg": 110.0,
+        "target_deg": 20.0,
+        "step_deg": -90.0,
+        "sample_rate_hz": 249.0,
+        "peak_speed_rad_s": 5.28,
+        "peak_iq_A": 13.1,
+        "vbus_end_V": 48.02,
+        "state_end": 8,
+        "errors": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "thermal_15A_150s": {
+    "sensor": "driver_fet",
+    "test_current_A": 15.0,
+    "duration_s": 147.8,
+    "start_temp_C": 42.64,
+    "end_temp_C": 56.41,
+    "measured_rise_C": 13.77,
+    "time_constant_s": 98.6,
+    "extrapolated": false,
+    "mean_power_W": 41.62,
+    "driver_continuous_current_80C_from_25C_A": 30.0,
+    "estimated_copper_winding_rise_C": 27.9,
+    "copper_winding_note": "Calculated from +12% bus power/I^2 resistance increase over 140 s using alpha_Cu = 0.00393/C (no motor thermistor wired)."
+  }
+}
