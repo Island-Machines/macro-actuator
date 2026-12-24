@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Regenerate Macro-Actuator bench performance plots from raw CSV and JSON data.
+"""Draw the Macro-Actuator charts from the raw CSV and JSON data.
 
-Usage:
+Usage (needs matplotlib and numpy):
     python performance/plot_results.py
 """
 
@@ -16,262 +16,191 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.patheffects import withStroke
 
 PERF_DIR = Path(__file__).resolve().parent
 RAW_DIR = PERF_DIR / "raw"
 CHARTS_DIR = PERF_DIR / "charts"
-CHARTS_DIR.mkdir(parents=True, exist_ok=True)
 
-# Clean publication-style matplotlib defaults (white background, crisp axes, readable labels)
+RED, INK, GREY, LIGHT = "#C8161B", "#111111", "#6B6B6B", "#A8A8A8"  # one accent; the rest is told apart by shade and dash
+
 plt.rcParams.update({
-    "figure.facecolor": "white",
-    "axes.facecolor": "white",
-    "axes.edgecolor": "#333333",
-    "axes.linewidth": 0.9,
-    "axes.grid": True,
-    "grid.color": "#cccccc",
-    "grid.linestyle": "--",
-    "grid.linewidth": 0.6,
-    "grid.alpha": 0.7,
-    "font.family": "sans-serif",
-    "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
+    "figure.constrained_layout.use": True,
     "font.size": 9.5,
     "axes.titlesize": 10.5,
     "axes.titleweight": "bold",
-    "axes.labelsize": 9.5,
-    "xtick.labelsize": 8.5,
-    "ytick.labelsize": 8.5,
-    "legend.fontsize": 8.0,
-    "legend.framealpha": 0.92,
-    "legend.edgecolor": "#cccccc",
+    "axes.titlelocation": "left",
+    "axes.titlepad": 9,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.edgecolor": LIGHT,
+    "axes.labelcolor": "#444444",
+    "axes.grid": True,
+    "axes.axisbelow": True,
+    "grid.color": "#E6E6E6",
+    "grid.linewidth": 0.7,
+    "xtick.color": "#444444",
+    "ytick.color": "#444444",
+    "lines.linewidth": 2.0,
+    "lines.markersize": 6.5,
     "savefig.dpi": 300,
-    "savefig.facecolor": "white",
 })
 
 
-def load_csv(path: Path) -> list[dict[str, str]]:
-    with open(path, encoding="utf-8") as f:
+def load_csv(name: str) -> list[dict[str, str]]:
+    with open(RAW_DIR / name, encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
-def plot_overview(summary: dict, sim_model: dict) -> None:
-    stall_rows = load_csv(RAW_DIR / "stall_22A.csv")
-    step_rows = load_csv(RAW_DIR / "step_response_bare.csv")
-    therm_rows = load_csv(RAW_DIR / "thermal_15A_150s.csv")
+def column(rows: list[dict[str, str]], name: str) -> np.ndarray:
+    return np.array([float(r[name]) for r in rows])
 
-    kt_out = summary["torque_and_stiffness"]["output_torque_constant_Nm_per_A"]["value"]
-    curves = sim_model["extra"]["torque_speed_curves_22A"]
 
-    fig, axes = plt.subplots(2, 3, figsize=(13.5, 7.6), constrained_layout=True)
-    fig.suptitle(
-        "Macro-Actuator (36:1 Cycloidal, Eaglepower 8308 90KV, MKS XDrive Mini) — Bench Characterization",
-        fontsize=12,
-        fontweight="bold",
-        color="#111111",
-    )
+def label(ax, text: str, x: float, y: float, dx: float = 7, dy: float = 0, ha: str = "left", color: str = INK) -> None:
+    """Text next to a point (offset in points), with a white edge so lines never cut through it."""
+    ax.annotate(text, (x, y), xytext=(dx, dy), textcoords="offset points", ha=ha, va="center", fontsize=8.5,
+                color=color, path_effects=[withStroke(linewidth=3, foreground="white")])
 
-    # (a) Torque-Speed Envelope
+
+def frame(ax, title: str, xlabel: str, ylabel: str, xlim: tuple, ylim: tuple) -> None:
+    ax.set(xlabel=xlabel, ylabel=ylabel, xlim=xlim, ylim=ylim)
+    ax.set_title(title)
+
+
+def plot_overview(summary: dict) -> None:
+    friction, gear = summary["friction_and_inertia"], summary["gear_ratio_and_accuracy"]["measured_optical_ratio_3rev"]["value"]
+    fig, axes = plt.subplots(3, 2, figsize=(9, 10.4))
+    fig.get_layout_engine().set(h_pad=0.12, w_pad=0.08)
+
+    # (a) Top speed without load
     ax = axes[0, 0]
-    for key, label, color, ls, lw in [
-        ("48.0V_bench", "48.0 V bench [CALC from MEAS]", "#1f77b4", "-", 2.0),
-        ("24.0V", "24.0 V [CALC]", "#2ca02c", "--", 1.6),
-        ("22.2V_6S", "22.2 V (6S) [CALC]", "#ff7f0e", ":", 1.8),
-    ]:
-        xs = [p["speed_rad_s"] for p in curves[key]]
-        ys = [p["torque_Nm"] for p in curves[key]]
-        ax.plot(xs, ys, label=label, color=color, linestyle=ls, linewidth=lw)
-    nls_48 = summary["speed_and_back_emf"]["measured_no_load_speed_48V_mean_rad_s"]["value"]
-    i_nl = summary["speed_and_back_emf"]["measured_no_load_current_48V_A"]["value"]
-    t_stall = summary["torque_and_stiffness"]["rated_stall_torque_22A_Nm"]["value"]
-    ax.scatter([0.0, nls_48], [t_stall, i_nl * kt_out], color="#d62728", zorder=5, s=36,
-               label="48.0 V bench anchor [MEAS]")
-    ax.set_title("(a) Torque–Speed Envelope (22 A Limit)")
-    ax.set_xlabel("Output angular velocity (rad/s)")
-    ax.set_ylabel("Output torque (N·m)")
-    ax.set_xlim(0, 12.6)
-    ax.set_ylim(0, 74)
-    ax.legend(loc="lower left")
+    rows, speeds = load_csv("no_load_speed.csv"), summary["speed_and_back_emf"]
+    for sign, color, key, text, dy in ((1, RED, "fwd", "forward", 0), (-1, INK, "rev", "reverse", -7)):
+        run = [r for r in rows if float(r["dir"]) == sign]
+        t = column(run, "t_s") - float(run[0]["t_s"])
+        if sign > 0:
+            asked = column(run, "cmd_motor_turns_s") * 2 * math.pi / gear
+            ax.plot(t, asked, color=GREY, linewidth=1.5, linestyle=(0, (4, 3)))
+            label(ax, "speed asked for", 7.3, asked[-1], 7, 1, "left", GREY)
+        ax.plot(t, abs(column(run, "vel_out_rad_s")), color=color, linewidth=1.6)
+        top = speeds[f"measured_no_load_speed_48V_{key}_rad_s"]["value"]
+        label(ax, f"{text}: {top:.2f} rad/s", 7.3, top, 7, dy)
+    frame(ax, "(a) Top speed without load, 48 V", "Time (s)", "Output speed (rad/s)", (0, 12), (0, 14.5))
+    ax.set_xticks(range(0, 8))
 
-    # (b) Friction & Viscous Damping
+    # (b) Friction without load
     ax = axes[0, 1]
-    fi = summary["friction_and_inertia"]
-    levels = fi["friction_levels"]
-    spds = np.array([lv["speed"] for lv in levels])
-    frics = np.array([lv["friction"] for lv in levels])
-    errs = np.array([0.5 * math.hypot(lv["noise_forward"], lv["noise_backward"]) for lv in levels])
-    tc = fi["coulomb_friction_Nm"]["value"]
-    bv = fi["viscous_damping_Nms_per_rad"]["value"]
-    x_line = np.linspace(0, 6.4, 100)
-    ax.errorbar(spds, frics, yerr=errs, fmt="o", color="#1f77b4", ecolor="#555555",
-                elinewidth=1.0, capsize=3, markersize=5, label="Measured (8 speeds)")
-    ax.plot(x_line, tc + bv * x_line, color="#d62728", linewidth=1.8,
-            label=f"Fit: {tc:.3f} + {bv:.3f} ω ($R^2$={fi['friction_r_squared']:.2f})")
-    ax.set_title("(b) Friction and Viscous Damping")
-    ax.set_xlabel("Output angular velocity (rad/s)")
-    ax.set_ylabel("Friction torque (N·m)")
-    ax.set_xlim(0, 6.5)
-    ax.set_ylim(0, 2.5)
-    ax.legend(loc="upper left")
+    levels = friction["friction_levels"]
+    speed = np.array([lv["speed"] for lv in levels])
+    noise = [0.5 * math.hypot(lv["noise_forward"], lv["noise_backward"]) for lv in levels]
+    coulomb, viscous = friction["coulomb_friction_Nm"]["value"], friction["viscous_damping_Nms_per_rad"]["value"]
+    ax.errorbar(speed, [lv["friction"] for lv in levels], yerr=noise, fmt="o", color=RED, markeredgecolor="white",
+                ecolor=LIGHT, elinewidth=1.4, capsize=3)
+    ax.plot([0, 6.4], [coulomb, coulomb + viscous * 6.4], color=INK, linewidth=1.4)
+    label(ax, f"fit: {coulomb:.2f} + {viscous:.3f} × speed", 3.0, coulomb + viscous * 3.0, 8, -13)
+    frame(ax, "(b) Friction without load", "Output speed (rad/s)", "Friction torque (N·m)", (0, 6.5), (0, 2.8))
 
-    # (c) Stall Compliance & Hysteresis
-    ax = axes[0, 2]
-    up = [r for r in stall_rows if r["phase"] == "up"]
-    dn = [r for r in stall_rows if r["phase"] == "dn"]
-    t_up = [float(r["torque_est_Nm"]) for r in up]
-    t_dn = [t_up[-1]] + [float(r["torque_est_Nm"]) for r in dn]
-    gbx_up = [float(r["pure_gearbox_twist_deg"]) for r in up]
-    gbx_dn = [gbx_up[-1]] + [float(r["pure_gearbox_twist_deg"]) for r in dn]
-    enc_up = [float(r["enc_deflection_deg"]) for r in up]
-    enc_dn = [enc_up[-1]] + [float(r["enc_deflection_deg"]) for r in dn]
-
-    ax.plot(gbx_up, t_up, "-o", color="#1f77b4", markersize=3.5, linewidth=1.8, label="Pure gearbox load (optical)")
-    ax.plot(gbx_dn, t_dn, "--", color="#1f77b4", linewidth=1.3, alpha=0.8, label="Pure gearbox unload")
-    ax.plot(enc_up, t_up, "-s", color="#7f7f7f", markersize=3.0, linewidth=1.4, label="Encoder total (incl. arm/rig)")
-    ax.plot(enc_dn, t_dn, ":", color="#7f7f7f", linewidth=1.2, alpha=0.8)
-    ax.set_title("(c) Stall Torsional Stiffness and Hysteresis")
-    ax.set_xlabel("Angular deflection (deg)")
-    ax.set_ylabel("Output torque (N·m)")
-    ax.set_xlim(0, 4.9)
-    ax.set_ylim(0, 72)
-    ax.legend(loc="upper left")
-
-    # (d) Reflected Inertia (3-Frequency Swing)
+    # (c) Wind-up against a rigid stop
     ax = axes[1, 0]
-    swings = fi["inertia_swings"]
-    fs = [sw["frequency"] for sw in swings]
-    js = [sw["apparent_inertia"] for sw in swings]
-    j_fit = fi["reflected_inertia_armature_kgm2"]["value"]
-    spread = fi["reflected_inertia_armature_kgm2"]["spread_pct"]
-    ax.axhline(0.10, color="#7f7f7f", linestyle="--", linewidth=1.2, label="Prior estimate (0.100 kg·m²)")
-    ax.axhline(j_fit, color="#d62728", linestyle="-", linewidth=1.6,
-               label=f"Fitted armature: {j_fit:.4f} kg·m² ({spread:.2f}% spread)")
-    ax.plot(fs, js, "o", color="#1f77b4", markersize=7, zorder=5, label="Measured per frequency")
-    for fx, jy in zip(fs, js):
-        ax.annotate(f"{jy:.4f}", (fx, jy), textcoords="offset points", xytext=(0, 8),
-                    ha="center", fontsize=8, color="#222222")
-    ax.set_title("(d) Reflected Inertia (3-Frequency Swing)")
-    ax.set_xlabel("Sinusoidal excitation frequency (Hz)")
-    ax.set_ylabel("Reflected inertia (kg·m²)")
-    ax.set_xlim(0.8, 2.7)
-    ax.set_ylim(0.0, 0.27)
-    ax.legend(loc="lower right")
+    rows = load_csv("stall_22A.csv")
+    load = column(rows, "torque_est_Nm")
+    peak = int(np.argmax(load))
+    for name, color, text, at, dx, ha in (("enc_deflection_deg", GREY, "with arm\nand rig flex", peak + 1, 8, "left"),
+                                          ("pure_gearbox_twist_deg", RED, "gearbox\nonly", peak - 2, -9, "right")):
+        angle = column(rows, name)
+        ax.plot(angle[:peak + 1], load[:peak + 1], color=color)
+        ax.plot(angle[peak:], load[peak:], color=color, linewidth=1.5, linestyle=(0, (4, 3)))
+        label(ax, text, angle[at], load[at], dx, 0, ha)
+    label(ax, "solid: loading\ndashed: unloading", 5.8, 7, 0, 0, "right", GREY)
+    frame(ax, "(c) Wind-up against a rigid stop", "Angle (deg)", "Torque from motor current (N·m)", (0, 5.9), (0, 70))
 
-    # (e) Closed-Loop Step Response (Bare Flange)
+    # (d) Reflected inertia
     ax = axes[1, 1]
-    for case, label, color in [
-        ("bare_90deg_fwd", "90° step (190 ms rise, 0.0% ov.)", "#d62728"),
-        ("bare_30deg_fwd", "30° step (175 ms rise, 0.0% ov.)", "#1f77b4"),
-        ("bare_10deg_fwd", "10° step (174 ms rise, 0.0% ov.)", "#2ca02c"),
-    ]:
-        pts = [(float(r["t_s"]) * 1000.0, float(r["angle_deg"])) for r in step_rows
-               if r["case"] == case and -25.0 <= float(r["t_s"]) * 1000.0 <= 650.0]
-        ts = [p[0] for p in pts]
-        angs = [p[1] for p in pts]
-        ax.plot(ts, angs, color=color, linewidth=1.8, label=label)
-    for tgt in (10, 30, 90):
-        ax.axhline(tgt, color="#aaaaaa", linestyle=":", linewidth=0.8)
-    ax.set_title("(e) Closed-Loop Step Response (Bare Output)")
-    ax.set_xlabel("Time (ms)")
-    ax.set_ylabel("Output angle (deg)")
-    ax.set_xlim(-20, 650)
-    ax.set_ylim(-5, 102)
-    ax.legend(loc="center right")
+    swings = friction["inertia_swings"]
+    hz = np.array([sw["frequency"] for sw in swings])
+    apparent = np.array([sw["apparent_inertia"] for sw in swings])
+    inertia = friction["reflected_inertia_armature_kgm2"]["value"]
+    spring = float(np.mean((apparent - inertia) * (2 * math.pi * hz) ** 2))  # the part that fades with frequency
+    x = np.linspace(0.8, 3.2, 100)
+    ax.plot(x, inertia + spring / (2 * math.pi * x) ** 2, color=INK, linewidth=1.4)
+    ax.axhline(inertia, color=INK, linewidth=1.2, linestyle=(0, (4, 3)))
+    ax.plot(hz, apparent, "o", color=RED, markeredgecolor="white")
+    label(ax, f"rotor and gearbox alone: {inertia:.4f} kg·m²", 0.86, inertia, 0, -9)
+    label(ax, "one swing per point", hz[0], apparent[0], 10, 4)
+    frame(ax, "(d) Reflected inertia", "Swing frequency (Hz)", "Apparent inertia (kg·m²)", (0.8, 3.2), (0.202, 0.212))
 
-    # (f) Thermal Step Response (15 A Stall, 150 s)
-    ax = axes[1, 2]
-    th = summary["thermal_15A_150s"]
-    ts = np.array([float(r["t_s"]) for r in therm_rows])
-    temps = np.array([float(r["fet_temp_C"]) for r in therm_rows])
-    pwrs = np.array([float(r["power_W"]) for r in therm_rows])
-    tau = th["time_constant_s"]
-    # Reconstruct 1st-order exponential fit over the measured interval
-    # Fit T(t) = a + b*(1 - exp(-(t-t0)/tau))
-    x_exp = 1.0 - np.exp(-(ts - ts[0]) / tau)
-    (a_fit, b_fit), *_ = np.linalg.lstsq(np.column_stack([np.ones_like(x_exp), x_exp]), temps, rcond=None)
-    t_fit = a_fit + b_fit * x_exp
+    # (e) Position steps
+    ax = axes[2, 0]
+    rows = load_csv("step_response_bare.csv")
+    rise = {s["name"]: s["rise_time_10_90_ms"] for s in summary["step_response_bare_flange"]["steps"]}
+    for degrees, color in ((90, RED), (30, INK), (10, GREY)):
+        case = f"bare_{degrees}deg_fwd"
+        points = [r for r in rows if r["case"] == case and -0.03 <= float(r["t_s"]) <= 0.65]
+        ax.plot(column(points, "t_s") * 1000, column(points, "angle_deg"), color=color)
+        label(ax, f"{degrees}° step: {rise[case]:.0f} ms rise", 640, degrees, 0, 9, "right")
+    frame(ax, "(e) Position steps, bare output", "Time (ms)", "Output angle (deg)", (-20, 650), (-4, 104))
 
-    l1, = ax.plot(ts, temps, color="#d62728", linewidth=1.8, label="Driver FET temp [MEAS]")
-    l2, = ax.plot(ts, t_fit, "--", color="#222222", linewidth=1.2, label=f"1st-order fit (τ = {tau:.1f} s)")
-    ax.set_title("(f) Thermal Step at 15 A Stall (150 s)")
-    ax.set_xlabel("Elapsed time (s)")
-    ax.set_ylabel("Driver FET temperature (°C)", color="#d62728")
-    ax.tick_params(axis="y", labelcolor="#d62728")
-    ax.set_xlim(0, 155)
-    ax.set_ylim(40, 60)
+    # (f) Heating at 15 A
+    ax = axes[2, 1]
+    rows = load_csv("thermal_15A_150s.csv")
+    t, fet = column(rows, "t_s"), column(rows, "fet_temp_C")
+    resistance = column(rows, "power_W") / (1.5 * column(rows, "iq_meas_A") ** 2)
+    slope, start = np.polyfit(t, resistance, 1)
+    start += slope * t[0]
+    copper = (resistance / start - 1) / 0.00393  # copper gains 0.393 % resistance per °C
+    trend = slope * (t - t[0]) / start / 0.00393
+    ax.plot(t, copper, ".", color=LIGHT, markersize=3.5)
+    ax.plot(t, trend, color=INK)
+    ax.plot(t, fet - fet[0], color=RED)
+    label(ax, f"motor winding: about +{trend[-1]:.0f} °C\n(estimated from resistance)", 3, 39, 0, 0)
+    label(ax, f"driver FETs: +{fet[-1] - fet[0]:.1f} °C\n(thermistor)", 150, 3.4, 0, 0, "right")
+    frame(ax, "(f) Heating while holding 15 A", "Time (s)", "Temperature rise (°C)", (0, 152), (-4, 44))
 
-    ax2 = ax.twinx()
-    ax2.grid(False)
-    l3, = ax2.plot(ts, pwrs, color="#1f77b4", linewidth=1.2, alpha=0.75, label="DC bus power [MEAS]")
-    ax2.set_ylabel("Electrical bus power (W)", color="#1f77b4")
-    ax2.tick_params(axis="y", labelcolor="#1f77b4")
-    ax2.set_ylim(34, 48)
-    ax.legend([l1, l2, l3], [l1.get_label(), l2.get_label(), l3.get_label()], loc="lower right", fontsize=7.6)
-
-    out_path = CHARTS_DIR / "performance_overview.png"
-    fig.savefig(out_path, dpi=300)
+    fig.savefig(CHARTS_DIR / "performance_overview.png")
     plt.close(fig)
-    print(f"Saved {out_path}")
 
 
-def plot_torque_speed(summary: dict, sim_model: dict) -> None:
-    kt_out = summary["torque_and_stiffness"]["output_torque_constant_Nm_per_A"]["value"]
-    curves = sim_model["extra"]["torque_speed_curves_22A"]
-    nls_48 = summary["speed_and_back_emf"]["measured_no_load_speed_48V_mean_rad_s"]["value"]
-    nls_48_rpm = summary["speed_and_back_emf"]["measured_no_load_speed_48V_mean_rpm"]["value"]
-    i_nl = summary["speed_and_back_emf"]["measured_no_load_current_48V_A"]["value"]
-    t_stall = summary["torque_and_stiffness"]["rated_stall_torque_22A_Nm"]["value"]
-
-    fig, ax = plt.subplots(figsize=(8.6, 5.0), constrained_layout=True)
-    ax2 = ax.twinx()
-    ax2.grid(False)
-
-    lines = []
-    for key, label, color, ls, lw in [
-        ("48.0V_bench", "48.0 V bench — Torque (corner 9.53 rad/s)", "#1f77b4", "-", 2.2),
-        ("24.0V", "24.0 V — Torque (corner 4.19 rad/s)", "#2ca02c", "--", 1.8),
-        ("22.2V_6S", "22.2 V (6S) — Torque (corner 3.79 rad/s)", "#ff7f0e", "-.", 1.8),
-    ]:
-        xs = np.array([p["speed_rad_s"] for p in curves[key]])
-        ts = np.array([p["torque_Nm"] for p in curves[key]])
-        ps = xs * ts
-        l_t, = ax.plot(xs, ts, color=color, linestyle=ls, linewidth=lw, label=label)
-        lines.append(l_t)
-        if key in ("48.0V_bench", "22.2V_6S"):
-            plbl = f"{key.split('_')[0]} — Mech. power (peak {ps.max():.0f} W)"
-            l_p, = ax2.plot(xs, ps, color=color, linestyle=":", linewidth=1.4, alpha=0.85, label=plbl)
-            lines.append(l_p)
-
-    s_pt = ax.scatter([0.0, nls_48], [t_stall, i_nl * kt_out], color="#d62728", s=48, zorder=6,
-                      label="48.0 V bench measured anchors")
-    ax.annotate(f"22.0 A stall verified\n({t_stall:.1f} N·m, 79.3 W)",
-                xy=(0.0, t_stall), xytext=(0.45, t_stall + 3.2),
-                fontsize=8.2, color="#222222")
-    ax.annotate(f"Measured 48.0 V no-load\n{nls_48:.2f} rad/s ({nls_48_rpm:.1f} RPM)",
-                xy=(nls_48, i_nl * kt_out), xytext=(nls_48 - 3.6, i_nl * kt_out + 6.5),
-                arrowprops={"arrowstyle": "->", "color": "#d62728", "lw": 1.0},
-                fontsize=8.2, color="#222222")
-
-    ax.set_title("Macro-Actuator 36:1 — Torque–Speed and Mechanical Power Envelope (22 A Limit)")
-    ax.set_xlabel("Output angular velocity (rad/s)")
-    ax.set_ylabel("Output torque (N·m)")
-    ax2.set_ylabel("Mechanical output power (W)", color="#444444")
-    ax.set_xlim(0, 12.6)
-    ax.set_ylim(0, 76)
-    ax2.set_ylim(0, 760)
-    lines.append(s_pt)
-    ax.legend(lines, [l.get_label() for l in lines], loc="center", bbox_to_anchor=(0.66, 0.34), fontsize=7.6)
-
-    out_path = CHARTS_DIR / "torque_speed_envelope.png"
-    fig.savefig(out_path, dpi=300)
+def plot_torque_speed(summary: dict, model: dict) -> None:
+    speed_data = summary["speed_and_back_emf"]
+    top_speed = speed_data["measured_no_load_speed_48V_mean_rad_s"]["value"]
+    drag = (speed_data["measured_no_load_current_48V_A"]["value"]
+            * summary["torque_and_stiffness"]["output_torque_constant_Nm_per_A"]["value"])
+    fig, (left, right) = plt.subplots(1, 2, figsize=(9, 4.1))
+    fig.get_layout_engine().set(w_pad=0.08)
+    dashed, dotted = (0, (5, 2.5)), (0, (1.2, 1.6))
+    limit = model["extra"]["torque_speed_curves_22A"]["48.0V_bench"][0]["torque_Nm"]  # the same at every voltage
+    for key, text, color, style, side in (("48.0V_bench", "48 V", RED, "-", 1), ("44.4V_12S", "44.4 V\n(12S)", INK, dashed, -1),
+                                          ("24.0V", "24 V", GREY, "-", 1), ("22.2V_6S", "22.2 V\n(6S)", INK, dotted, -1)):
+        corner = model["extra"]["voltage_operating_points"][key]["corner_speed_22A_rad_s"]
+        falling = [p for p in model["extra"]["torque_speed_curves_22A"][key] if p["speed_rad_s"] > corner]
+        w = np.array([corner] + [p["speed_rad_s"] for p in falling])
+        torque = np.array([limit] + [p["torque_Nm"] for p in falling])
+        left.plot([0, corner], [limit, limit], color=LIGHT, zorder=1.5)  # one shared line up to the last corner
+        right.plot([0, corner], [0, corner * limit], color=LIGHT, zorder=1.5)
+        left.plot(w, torque, color=color, linestyle=style)
+        right.plot(w, w * torque, color=color, linestyle=style)
+        right.plot(corner, corner * limit, "o", color=color, markeredgecolor="white")
+        middle = np.interp(-32, -torque, w)
+        label(left, text, middle, 32, 6 * side, 6 * side, "left" if side > 0 else "right")
+        label(right, f"{text.splitlines()[0]}: {corner * limit:.0f} W", corner, corner * limit, -8, 6, "right")
+    left.plot(top_speed, drag, "o", color=RED, markeredgecolor="white", clip_on=False)
+    label(left, f"measured\nwithout load:\n{top_speed:.2f} rad/s", top_speed, drag, 9, 8)
+    net = summary["torque_and_stiffness"]["net_stall_torque_22A_Nm"]["value"]
+    left.plot([0, 3.4], [net, net], color=RED, linestyle=(0, (4, 3)), linewidth=1.5)
+    label(left, f"at the output:\nabout {net:.0f} N·m", 0.1, net, 0, 15)
+    frame(left, "Torque before gearbox friction, 22 A limit", "Output speed (rad/s)", "Torque (N·m)", (0, 15), (0, 74))
+    frame(right, "Mechanical power before gearbox friction", "Output speed (rad/s)", "Power (W)", (0, 13), (0, 700))
+    fig.savefig(CHARTS_DIR / "torque_speed_envelope.png")
     plt.close(fig)
-    print(f"Saved {out_path}")
 
 
 def main() -> None:
+    CHARTS_DIR.mkdir(exist_ok=True)
     summary = json.loads((PERF_DIR / "bench-summary.json").read_text(encoding="utf-8"))
-    sim_model = json.loads((PERF_DIR / "simulation-model.json").read_text(encoding="utf-8"))
-    plot_overview(summary, sim_model)
-    plot_torque_speed(summary, sim_model)
+    model = json.loads((PERF_DIR / "simulation-model.json").read_text(encoding="utf-8"))
+    plot_overview(summary)
+    plot_torque_speed(summary, model)
+    print(f"Charts saved in {CHARTS_DIR}")
 
 
 if __name__ == "__main__":
