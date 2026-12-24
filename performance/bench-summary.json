@@ -65,7 +65,8 @@
     "output_torque_constant_Nm_per_A": {
       "value": 2.98,
       "tag": "MEAS",
-      "source": "JOURNAL.md force-gauge calibration"
+      "source": "Hanging-weight calibration in FOC Actuator Bench, 2026-11-08 (JOURNAL.md)",
+      "note": "Gross: before gearbox friction, which cancels when the up and down sweeps are averaged."
     },
     "verified_stall_current_A": {
       "value": 21.98,
@@ -74,6 +75,11 @@
     "rated_stall_torque_22A_Nm": {
       "value": 65.5,
       "tag": "CALC"
+    },
+    "net_stall_torque_22A_Nm": {
+      "value": 41,
+      "tag": "CALC",
+      "note": "About what reaches the output after gearbox friction, worked out from tests at lower loads."
     },
     "stall_electrical_power_22A_W": {
       "value": 79.3,
@@ -144,6 +150,14 @@
         "corner_speed_22A_rad_s": 4.1926,
         "corner_speed_22A_rpm": 40.04,
         "corner_speed_30A_rad_s": 3.5663
+      },
+      "44.4V_12S": {
+        "vbus_V": 44.4,
+        "zero_torque_speed_rad_s": 10.9482,
+        "zero_torque_speed_rpm": 104.55,
+        "corner_speed_22A_rad_s": 8.7364,
+        "corner_speed_22A_rpm": 83.43,
+        "corner_speed_30A_rad_s": 7.8044
       },
       "48.0V_bench": {
         "vbus_V": 47.95,
@@ -580,8 +594,9 @@
     "time_constant_s": 98.6,
     "extrapolated": false,
     "mean_power_W": 41.62,
-    "driver_continuous_current_80C_from_25C_A": 30.0,
-    "estimated_copper_winding_rise_C": 27.9,
-    "copper_winding_note": "Calculated from +12% bus power/I^2 resistance increase over 140 s using alpha_Cu = 0.00393/C (no motor thermistor wired)."
+    "driver_continuous_current_80C_A": 23.9,
+    "driver_continuous_current_note": "From the fitted 45.1 C start (a board already warm from earlier tests). 22.3 A if counted from its 41.4 C idle reading.",
+    "estimated_copper_winding_rise_C": 33.8,
+    "copper_winding_note": "Straight-line fit of bus power/(1.5 I^2) over the whole run (2 to 150 s): +13.3 %, alpha_Cu = 0.00393/C (no motor thermistor wired)."
   }
 }
