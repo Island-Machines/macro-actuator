@@ -1,0 +1,5 @@
+# One line ending everywhere, so checkouts on Windows, macOS and Linux match.
+* text=auto eol=lf
+*.jpeg binary
+*.jpg binary
+*.png binary
