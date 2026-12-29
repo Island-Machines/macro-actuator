@@ -2,7 +2,7 @@
 
 An open-source, high-torque robot actuator. It pairs a 36:1 cycloidal gearbox with CNC aluminium 7075 discs, an Eaglepower 8308 90KV brushless motor and an MKS XDrive Mini (ODrive v3.6) FOC controller.
 
-![Exploded view of the Macro-Actuator](macroexploded.jpeg)
+![Exploded view of the Macro-Actuator](macroexploded.png)
 
 | Stall torque (`22 A`) | No-load speed (`48 V`) | Mass | Size | Parts cost |
 |---|---|---|---|---|
