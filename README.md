@@ -125,6 +125,12 @@ A fixed 1080p camera filmed the output and the housing, so the results don't rel
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Copyright (c) 2026 Island Machines.
 
-Building your own Macro actuator? Please name your workshop as the maker. You can credit Island Machines™ and describe compatibility with Luma-1™. Our [brand guidelines](https://github.com/Island-Machines/.github/blob/main/profile/README.md#brand-use) leave the MIT license unchanged.
+This repository is licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)** license for non-commercial, educational, and research use. See [LICENSE](LICENSE).
+
+Commercial manufacturing, resale, or commercial derivative use requires a separate written commercial license from Island Machines. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) or contact **hello@islandmachines.dev**. No express or implied patent or industrial design rights are granted.
+
+Contributions are governed by [CLA.md](CLA.md) (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+Building your own Macro actuator for non-commercial use? Please name your workshop as the maker. You can credit Island Machines™ and describe compatibility with Luma-1™ without implying official endorsement. See our [brand guidelines](https://github.com/Island-Machines/.github/blob/main/profile/README.md#brand-use).
